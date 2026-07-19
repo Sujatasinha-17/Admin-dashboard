@@ -2,189 +2,166 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Dashboard</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 </head>
 
 <body>
 
-    <div class="dashboard">
-
+    <div class="app">
         <!-- Sidebar -->
         <aside class="sidebar">
-            <h2>Admin Panel</h2>
-
-            <ul>
-                <li>🏠 Dashboard</li>
-                <li>👥 Users</li>
-                <li>📦 Products</li>
-                <li>🛒 Orders</li>
-                <li>📊 Analytics</li>
-                <li>⚙️ Settings</li>
-            </ul>
+            <div class="brand">
+                <span class="brand-mark">◆</span>
+                <span class="brand-name">Admin Panel</span>
+            </div>
+            <nav class="nav">
+                <button class="nav-item active" data-section="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+                <button class="nav-item" data-section="users"><span class="nav-icon">◔</span>Users</button>
+                <button class="nav-item" data-section="products"><span class="nav-icon">◈</span>Products</button>
+                <button class="nav-item" data-section="orders"><span class="nav-icon">▤</span>Orders</button>
+                <button class="nav-item" data-section="analytics"><span class="nav-icon">▲</span>Analytics</button>
+                <button class="nav-item" data-section="settings"><span class="nav-icon">⚙</span>Settings</button>
+            </nav>
         </aside>
 
-
-        <!-- Main Content -->
-        <main class="main">
-
-            <!-- Navbar -->
-            <header class="navbar">
-                <h2>Dashboard</h2>
-                <div class="nav-right">
-                    <input type="text" id="searchInput" placeholder="Search User...." class="search-box">
-
-                    <button class="notification">
-                        🔔 
-                        <span class="badge">3</span>
-                    </button>
-
-                    <div class="profile">
-                        <img src="images/image.jpeg" alt="profile">
-                        <span>Admin ▼ </span>
-                    </div>
-
-                    <button id="themeBtn">🌙</button>
-
-                </div>
-
+        <!-- Main -->
+        <div class="main">
+            <header class="topbar">
+                <h1 id="sectionTitle">Dashboard</h1>
+                <button id="themeBtn" aria-label="Toggle theme">◐</button>
             </header>
 
+            <main class="content">
 
-            <!-- Cards -->
-            <section class="cards">
-
-                <div class="card">
-                    <div class="card-header">
-                        <span class="icon">👥</span>
-                        <span>Total Users</span>
+                <!-- DASHBOARD SECTION -->
+                <section id="dashboard" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-head"><span class="stat-label">Total Users</span><span class="pulse" aria-hidden="true"></span></div>
+                            <div class="stat-value" id="statUsers">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-head"><span class="stat-label">Total Products</span><span class="pulse" aria-hidden="true"></span></div>
+                            <div class="stat-value" id="statProducts">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-head"><span class="stat-label">Inventory Value</span><span class="pulse" aria-hidden="true"></span></div>
+                            <div class="stat-value" id="statValue">$0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-head"><span class="stat-label">Avg. Rating</span><span class="pulse" aria-hidden="true"></span></div>
+                            <div class="stat-value" id="statRating">0.0</div>
+                        </div>
                     </div>
-                    <h2>10,250</h2>
-                </div>
 
-                <div class="card">
-                    <div class="card-header">
-                        <span class="icon">💰</span>
-                        <span>Total Sales</span>
+                    <div class="panel">
+                        <h2>Monthly Sales</h2>
+                        <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
                     </div>
-                    <h2>₹5,45,000</h2>
-                </div>
+                </section>
 
-                <div class="card">
-                    <div class="card-header">
-                        <span class="icon">📦</span>
-                        <span>Total Orders</span>
+                <!-- USERS SECTION -->
+                <section id="users" class="section">
+                    <div class="panel">
+                        <h2>Manage Users</h2>
+                        <div class="form-row">
+                            <input type="text" id="userName" placeholder="Name" />
+                            <input type="email" id="userEmail" placeholder="Email" />
+                            <select id="userStatus">
+                <option value="Active">Active</option>
+                <option value="Pending">Pending</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+                            <button id="addUserBtn" class="btn-primary">Add User</button>
+                        </div>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search users..." />
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="userTableBody"></tbody>
+                            </table>
+                        </div>
                     </div>
-                    <h2>1,250</h2>
-                </div>
+                </section>
 
-                <div class="card">
-                    <div class="card-header">
-                        <span class="icon">📈</span>
-                        <span>Revenue</span>
+                <!-- PRODUCTS SECTION -->
+                <section id="products" class="section">
+                    <div class="panel">
+                        <div class="panel-head-row">
+                            <h2>Products <span class="source-tag">DummyJSON</span></h2>
+                            <input type="text" id="productSearch" class="search-input" placeholder="Search products..." />
+                        </div>
+
+                        <div id="productSpinner" class="spinner-wrap" hidden>
+                            <div class="spinner"></div>
+                            <span>Loading products…</span>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Thumb</th>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Rating</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="pagination" id="pagination"></div>
                     </div>
-                    <h2>₹2,80,000</h2>
-                </div>
+                </section>
 
-            </section>
+                <!-- ORDERS -->
+                <section id="orders" class="section">
+                    <div class="panel">
+                        <h2>Orders</h2>
+                        <p class="placeholder-text">Order management coming soon.</p>
+                    </div>
+                </section>
 
+                <!-- ANALYTICS -->
+                <section id="analytics" class="section">
+                    <div class="panel">
+                        <h2>Analytics</h2>
+                        <p class="placeholder-text">Deeper analytics coming soon.</p>
+                    </div>
+                </section>
 
-            <!-- Sales Section -->
-            <section class="sales">
+                <!-- SETTINGS -->
+                <section id="settings" class="section">
+                    <div class="panel">
+                        <h2>Settings</h2>
+                        <p class="placeholder-text">Settings panel coming soon.</p>
+                    </div>
+                </section>
 
-                <h2>Sales Overview</h2>
-
-                <div class="Chart">
-                    <canvas id="salesChart"></canvas>
-                </div>
-
-            </section>
-
-            <!-- Recent Users -->
-
-            <section class="add-user">
-
-                <h2>Add New User</h2>
-
-                <div class="form-group">
-
-                    <input type="text" id="userName" placeholder="Enter Name">
-
-                    <input type="email" id="userEmail" placeholder="Enter Email">
-
-                    <select id="userStatus">
-            <option>Active</option>
-            <option>Pending</option>
-        </select>
-
-                    <button id="addUserBtn">
-            Add User
-        </button>
-
-                </div>
-
-            </section>
-
-            <section class="users">
-
-                <h2>Recent Users</h2>
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-
-                    <tbody id="userTableBody">
-
-                        <tr>
-                            <td>101</td>
-                            <td>Rahul Kumar</td>
-                            <td>rahul@gmail.com</td>
-                            <td class="active">Active</td>
-                        </tr>
-
-
-                        <tr>
-                            <td>102</td>
-                            <td>Priya Singh</td>
-                            <td>priya@gmail.com</td>
-                            <td class="active">Active</td>
-                        </tr>
-
-
-                        <tr>
-                            <td>103</td>
-                            <td>Amit Sharma</td>
-                            <td>amit@gmail.com</td>
-                            <td>Pending</td>
-                        </tr>
-
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-        </main>
-
+            </main>
+        </div>
     </div>
 
-    <script src="script.js"></script>
+    <div id="toastContainer" class="toast-container"></div>
 
+    <script src="script.js"></script>
 </body>
 
 </html>
