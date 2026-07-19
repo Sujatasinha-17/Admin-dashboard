@@ -1,0 +1,400 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: #1e293b;
+    color: white;
+    padding: 25px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 15px;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.sidebar ul li:hover {
+    background: #334155;
+}
+
+
+/* Main */
+
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+
+/* Navbar */
+
+.navbar {
+    background: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.navbar button {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    .card {
+        transition: 0.3s;
+        cursor: pointer;
+    }
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.card h3 {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
+/* Sales */
+
+.sales {
+    margin-top: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.chart {
+    height: 300px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Responsive */
+
+@media(max-width:900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .sidebar {
+        width: 200px;
+    }
+}
+
+@media(max-width:600px) {
+    .dashboard {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Dark Mode */
+
+.dark {
+    background: #0f172a;
+    color: white;
+}
+
+.dark .navbar,
+.dark .card,
+.dark .sales {
+    background: #1e293b;
+    color: white;
+}
+
+.dark .card h3 {
+    color: #cbd5e1;
+}
+
+.dark .chart {
+    background: #334155;
+    color: white;
+}
+
+
+/* Users Table */
+
+.users {
+    margin-top: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #f1f5f9;
+}
+
+.active {
+    color: green;
+    font-weight: bold;
+}
+
+
+/* Dark mode table */
+
+.dark .users {
+    background: #1e293b;
+}
+
+.dark th {
+    background: #334155;
+}
+
+.dark th,
+.dark td {
+    border-color: #475569;
+}
+
+
+/* Navbar Right */
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+/* Search */
+
+.search-box {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 220px;
+}
+
+
+/* Notification */
+
+.notification {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* Profile */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 10%;
+}
+
+.dark .search-box {
+    background: #334155;
+    color: white;
+    border: 1px solid #475569;
+}
+
+.dark .profile span {
+    color: white;
+}
+
+.notification {
+    position: relative;
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: red;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Card Header */
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.icon {
+    font-size: 28px;
+}
+
+.notification:hover,
+#themeBtn:hover {
+    transform: scale(1.1);
+    transform: .3s;
+}
+
+
+/* Add User */
+
+.add-user {
+    background: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.form-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    flex: 1;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+#addUserBtn {
+    padding: 12px 20px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#addUserBtn:hover {
+    background: #1d4ed8;
+}
+
+.dark .add-user {
+    background: #1e293b;
+}
+
+.dark .form-group input,
+.dark .form-group select {
+    background: #334155;
+    color: white;
+    border: 1px solid #475569;
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.edit-btn {
+    background: #f59e0b;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.edit-btn:hover {
+    background: #d97706;
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Admin Panel</h2>
+
+            <ul>
+                <li>🏠 Dashboard</li>
+                <li>👥 Users</li>
+                <li>📦 Products</li>
+                <li>🛒 Orders</li>
+                <li>📊 Analytics</li>
+                <li>⚙️ Settings</li>
+            </ul>
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <!-- Navbar -->
+            <header class="navbar">
+                <h2>Dashboard</h2>
+                <div class="nav-right">
+                    <input type="text" id="searchInput" placeholder="Search User...." class="search-box">
+
+                    <button class="notification">
+                        🔔 
+                        <span class="badge">3</span>
+                    </button>
+
+                    <div class="profile">
+                        <img src="images/image.jpeg" alt="profile">
+                        <span>Admin ▼ </span>
+                    </div>
+
+                    <button id="themeBtn">🌙</button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Cards -->
+            <section class="cards">
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">👥</span>
+                        <span>Total Users</span>
+                    </div>
+                    <h2>10,250</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">💰</span>
+                        <span>Total Sales</span>
+                    </div>
+                    <h2>₹5,45,000</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">📦</span>
+                        <span>Total Orders</span>
+                    </div>
+                    <h2>1,250</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">📈</span>
+                        <span>Revenue</span>
+                    </div>
+                    <h2>₹2,80,000</h2>
+                </div>
+
+            </section>
+
+
+            <!-- Sales Section -->
+            <section class="sales">
+
+                <h2>Sales Overview</h2>
+
+                <div class="Chart">
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+            </section>
+
+            <!-- Recent Users -->
+
+            <section class="add-user">
+
+                <h2>Add New User</h2>
+
+                <div class="form-group">
+
+                    <input type="text" id="userName" placeholder="Enter Name">
+
+                    <input type="email" id="userEmail" placeholder="Enter Email">
+
+                    <select id="userStatus">
+            <option>Active</option>
+            <option>Pending</option>
+        </select>
+
+                    <button id="addUserBtn">
+            Add User
+        </button>
+
+                </div>
+
+            </section>
+
+            <section class="users">
+
+                <h2>Recent Users</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody id="userTableBody">
+
+                        <tr>
+                            <td>101</td>
+                            <td>Rahul Kumar</td>
+                            <td>rahul@gmail.com</td>
+                            <td class="active">Active</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>102</td>
+                            <td>Priya Singh</td>
+                            <td>priya@gmail.com</td>
+                            <td class="active">Active</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>103</td>
+                            <td>Amit Sharma</td>
+                            <td>amit@gmail.com</td>
+                            <td>Pending</td>
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
